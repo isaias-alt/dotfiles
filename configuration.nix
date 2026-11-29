@@ -78,6 +78,7 @@
       "vorssaint"
       "warp"
       "antigravity-cli"
+      "vercel"
     ];
   };
 }
