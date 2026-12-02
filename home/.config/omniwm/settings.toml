@@ -102,10 +102,65 @@ enabled = false
 [launcher]
 appFolders = []
 cliFolders = []
-entries = []
 shell = "system"
 shellExecutable = ""
 terminal = "terminal"
+
+[[launcher.entries]]
+arguments = []
+command = 'open -na "Google Chrome" --args --new-window'
+id = "E3A7C912-4F8B-4D1E-9C3A-2B6F8E1A4D90"
+interpreter = ""
+keywords = "chrome google browser new"
+kind = "command"
+name = "Chrome New"
+path = ""
+shell = "defaultShell"
+shellExecutable = ""
+terminal = "background"
+workingDirectory = ""
+
+[[launcher.entries]]
+arguments = []
+command = 'open -na "Brave Browser" --args --new-window'
+id = "7C4E9B21-8A3D-4F6C-B1E2-5D9A0F3C8E71"
+interpreter = ""
+keywords = "brave browser new"
+kind = "command"
+name = "Brave New"
+path = ""
+shell = "defaultShell"
+shellExecutable = ""
+terminal = "background"
+workingDirectory = ""
+
+[[launcher.entries]]
+arguments = []
+command = "/opt/homebrew/bin/code -n"
+id = "4F2D8A19-6C7E-4B3A-9D5F-1E8C3B7A2D64"
+interpreter = ""
+keywords = "vscode code visual studio editor new"
+kind = "command"
+name = "VS Code New"
+path = ""
+shell = "defaultShell"
+shellExecutable = ""
+terminal = "background"
+workingDirectory = ""
+
+[[launcher.entries]]
+arguments = []
+command = "/opt/homebrew/bin/wezterm cli spawn --new-window 2>/dev/null || open -a WezTerm"
+id = "9B1F6E38-2D4A-4C8F-A7B3-6E2D9C4F1A85"
+interpreter = ""
+keywords = "wezterm terminal term new"
+kind = "command"
+name = "WezTerm New"
+path = ""
+shell = "defaultShell"
+shellExecutable = ""
+terminal = "background"
+workingDirectory = ""
 
 [mouseWarp]
 constrainToArrangement = false
@@ -1109,7 +1164,7 @@ binding = "Unassigned"
 id = "openCommandPalette.commands"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Option+Command+Space"
 id = "openCommandPalette.applications"
 
 [[hotkeys]]
@@ -1133,7 +1188,7 @@ binding = "Unassigned"
 id = "toggleFocusedWindowFloating"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Shift+Command+W"
 id = "closeFocusedWindow"
 
 [[hotkeys]]
