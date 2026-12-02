@@ -17,12 +17,13 @@
       AppleInterfaceStyle = "Dark";
       KeyRepeat = 2;          # fast key repeat
       InitialKeyRepeat = 15;  # short delay before repeat
-      _HIHideMenuBar = false; # keep the menu bar always visible
+      _HIHideMenuBar = true;  # auto-hide macOS menu bar so OmniWM bar sits at the top
       AppleShowAllExtensions = true;
     };
     dock.autohide = true;
     finder.FXPreferredViewStyle = "Nlsv";  # list view by default
     finder.CreateDesktop = false;          # clean desktop
+    spaces.spans-displays = false;         # separate Spaces per display (required by OmniWM)
     trackpad.Clicking = true;              # tap to click
   };
   nix-homebrew = {
@@ -79,6 +80,7 @@
       "warp"
       "antigravity-cli"
       "vercel"
+      "omniwm"
     ];
   };
 }
