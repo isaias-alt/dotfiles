@@ -123,10 +123,12 @@ in
   # has to own the rest of that directory.
   home.file.".config/opencode/themes/atom-just-black.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/opencode/themes/atom-just-black.json";
-  # Per-file, not the whole dir: OmniWM keeps ~/.config/omniwm/shell and
-  # recovery backups alongside settings.toml.
+  # Per-file, not the whole dir: OmniWM keeps generated defaults/runtime files
+  # and recovery backups inside ~/.config/omniwm and ~/.config/omniwm/shell.
   home.file.".config/omniwm/settings.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/omniwm/settings.toml";
+  home.file.".config/omniwm/shell/shell.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/omniwm/shell/shell.toml";
   # Settings and CLAUDE.md are owned by Claude Code and gentle-ai at runtime
   # (gentle-ai rewrites them with its hooks and plugins), so home-manager must
   # not symlink them. Only the static assets stay managed here.

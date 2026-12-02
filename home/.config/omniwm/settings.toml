@@ -235,7 +235,7 @@ fullWidth = true
 fullWidthNotchMode = "rightOfNotch"
 height = 24.0
 hideEmptyWorkspaces = false
-hideInNativeFullscreen = false
+hideInNativeFullscreen = true
 hoverPreviewsEnabled = true
 notchActiveZoneWidth = 180.0
 notchMode = "moveBelowMenuBar"
@@ -1254,3 +1254,9 @@ name = "5"
 
 [workspaces.monitorAssignment]
 type = "secondary"
+
+[[monitorBarOverrides]]
+id = "6D8E4F12-9C3A-4B7E-8A21-5F0C1E9D3A4B"
+monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230"
+monitorName = "Built-in Retina Display"
+yOffset = 32.0
