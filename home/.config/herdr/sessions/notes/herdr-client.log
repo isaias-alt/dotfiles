@@ -1,0 +1,9 @@
+2026-12-02T22:55:07.616040Z  INFO herdr::logging: herdr starting event="app.startup" subsystem="client" outcome="started" pid=80609
+2026-12-02T22:55:07.616094Z  INFO herdr::client: connecting to server path=/Users/lucascodev/.config/herdr/sessions/notes/herdr-client.sock
+2026-12-02T22:55:07.826073Z  INFO herdr::client::handshake: endpoint handshake succeeded generation=1 server_version=0.9.5
+2026-12-02T22:55:35.336950Z  INFO herdr::logging: herdr exiting event="app.shutdown" subsystem="client" outcome="completed" pid=80609
+2026-12-02T22:55:46.019762Z  INFO herdr::logging: herdr starting event="app.startup" subsystem="client" outcome="started" pid=81255
+2026-12-02T22:55:46.019816Z  INFO herdr::client: connecting to server path=/Users/lucascodev/.config/herdr/sessions/notes/herdr-client.sock
+2026-12-02T22:55:46.181461Z  INFO herdr::client::handshake: endpoint handshake succeeded generation=1 server_version=0.9.5
+2026-12-02T22:56:38.864370Z  WARN herdr::raw_input: flushing lone escape after input timeout; if this follows an alt chord or focus switch it may reach the pane as plain esc bytes=[27]
+2026-12-03T01:01:44.495829Z  INFO herdr::logging: herdr exiting event="app.shutdown" subsystem="client" outcome="completed" pid=81255

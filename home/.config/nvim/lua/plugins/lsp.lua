@@ -30,6 +30,7 @@ local servers = {
   'lua_ls',     -- lua
   'marksman',   -- markdown
   'mdx_analyzer', -- mdx
+  'rust_analyzer', -- rust
   'taplo',      -- toml
   'tailwindcss', -- class completion + lint (e.g. max-w-[480px] -> max-w-120)
   'ts_ls',      -- javascript(react), typescript(react)
@@ -39,6 +40,15 @@ local servers = {
 -- include files behind the `eval` build tag (vexillum internal/tribunal/eval_test.go)
 vim.lsp.config('gopls', {
   settings = { gopls = { buildFlags = { '-tags=eval' } } },
+})
+
+-- run clippy instead of plain cargo check on save
+vim.lsp.config('rust_analyzer', {
+  settings = {
+    ['rust-analyzer'] = {
+      check = { command = 'clippy' },
+    },
+  },
 })
 
 vim.keymap.set({ 'n', 'x' }, '<leader>a', vim.lsp.buf.code_action, { desc = 'Code Action (quick fix)' })

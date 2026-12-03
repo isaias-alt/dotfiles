@@ -19,6 +19,7 @@ in
     jq # json on the command line
     neovim
     go # official Go toolchain
+    rustup # official Rust toolchain manager
     delta # side-by-side diffs for lazygit
     lazydocker # docker TUI (talks to the colima daemon)
     # the font everything renders in
@@ -36,6 +37,7 @@ in
     "${config.home.homeDirectory}/flutter/bin"
     "${config.home.homeDirectory}/.local/bin"
     "${config.home.homeDirectory}/Library/pnpm/bin" # pnpm global bins
+    "${config.home.homeDirectory}/.cargo/bin" # cargo installed binaries
   ];
 
   programs.zoxide.enable = true;
