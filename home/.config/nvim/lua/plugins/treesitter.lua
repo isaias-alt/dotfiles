@@ -1,36 +1,19 @@
-local filetypes = {
-  'astro',
-  'bash',
-  'css',
-  'go',
-  'html',
-  'javascript',
-  'javascriptreact',
-  'json',
-  'jsonc',
-  'lua',
-  'markdown',
-  'mdx',
-  'rust',
-  'toml',
-  'typescript',
-  'typescriptreact',
-  'vim',
-  'yaml',
-}
-
 local parsers = {
   'astro',
   'bash',
   'css',
+  'diff',
+  'dockerfile',
   'go',
   'html',
   'javascript',
   'jsdoc',
   'json',
   'lua',
+  'luadoc',
   'markdown',
   'markdown_inline',
+  'nix',
   'rust',
   'toml',
   'tsx',
@@ -56,10 +39,15 @@ return {
       vim.filetype.add({ extension = { mdx = 'mdx' } })
       vim.treesitter.language.register('markdown', 'mdx')
 
+      -- enable treesitter highlighting for any filetype with an installed parser;
+      -- skip checkhealth (maps to vimdoc for headings, but uses regex syntax for OK/WARN/ERROR)
       vim.api.nvim_create_autocmd('FileType', {
-        pattern = filetypes,
-        callback = function()
-          vim.treesitter.start()
+        group = vim.api.nvim_create_augroup('treesitter-start', { clear = true }),
+        callback = function(args)
+          if args.match == 'checkhealth' then
+            return
+          end
+          pcall(vim.treesitter.start, args.buf)
         end,
       })
     end,
