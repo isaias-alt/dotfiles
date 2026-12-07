@@ -51,6 +51,32 @@ vim.lsp.config('rust_analyzer', {
   },
 })
 
+-- format rust buffers on save via rust-analyzer (rustfmt)
+local rust_fmt_group = vim.api.nvim_create_augroup('rust-format-on-save', { clear = true })
+local rust_fmt_write_group = vim.api.nvim_create_augroup('rust-format-on-save-write', { clear = true })
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = rust_fmt_group,
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if not client or client.name ~= 'rust_analyzer' then
+      return
+    end
+    if not client:supports_method('textDocument/formatting', args.buf) then
+      return
+    end
+    vim.api.nvim_clear_autocmds({ group = rust_fmt_write_group, buffer = args.buf })
+    vim.api.nvim_create_autocmd('BufWritePre', {
+      group = rust_fmt_write_group,
+      buffer = args.buf,
+      callback = function()
+        if not client:is_stopped() then
+          vim.lsp.buf.format({ bufnr = args.buf, id = client.id, timeout_ms = 2000 })
+        end
+      end,
+    })
+  end,
+})
+
 vim.keymap.set({ 'n', 'x' }, '<leader>a', vim.lsp.buf.code_action, { desc = 'Code Action (quick fix)' })
 
 return {
