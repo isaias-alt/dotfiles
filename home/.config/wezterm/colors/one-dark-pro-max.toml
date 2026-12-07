@@ -1,0 +1,25 @@
+[metadata]
+name = "One Dark Pro Max"
+origin_url = "https://github.com/Kopihue/one-dark-pro-max"
+
+# Ground truth: Kopihue/one-dark-pro-max lua/one-dark-pro-max/{palette,highlights}.lua
+[colors]
+foreground = "#cccccc"      # base09 (Delimiter / primary light text)
+background = "#080808"      # base00 (Normal bg)
+cursor_bg = "#6ab8f7"       # base06 (Function / accent blue)
+cursor_fg = "#080808"       # base00
+cursor_border = "#6ab8f7"   # base06
+selection_fg = "#cccccc"    # base09
+selection_bg = "#222222"    # base02 (Visual / Search)
+scrollbar_thumb = "#222222" # base02
+split = "#151515"           # base01 (CursorLine / subtle divider)
+compose_cursor = "#e5c07b"  # base08 (Type / Special)
+
+# ANSI 0..7 mapped to Kopihue/one-dark-pro-max palette.lua:
+#   black=lifted dark neutral (base02 #222222 is too dim on #080808 for SGR 30),
+#   red=base10 (#e15687), green=base04 (#98c379), yellow=base08 (#e5c07b),
+#   blue=base06 (#6ab8f7), magenta=base05 (#c678dd), cyan=base11 (#08bdba),
+#   white=base09 (#cccccc).
+# Brights lift black to base03 (Comment #7f838c) and step up luminance cleanly.
+ansi = ["#383a40", "#e15687", "#98c379", "#e5c07b", "#6ab8f7", "#c678dd", "#08bdba", "#cccccc"]
+brights = ["#7f838c", "#f06e9b", "#aad48d", "#f0cf92", "#85c7fa", "#d491e8", "#2bd6d3", "#e6e6e6"]

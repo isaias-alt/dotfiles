@@ -2,7 +2,7 @@ local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
 
-config.color_scheme = "Atom Just Black"
+config.color_scheme = "One Dark Pro Max"
 config.font = wezterm.font("JetBrainsMono Nerd Font")
 config.font_size = 16.0
 config.window_background_opacity = 1.0

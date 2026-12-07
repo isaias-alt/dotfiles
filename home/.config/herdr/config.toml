@@ -3,32 +3,30 @@ onboarding = false
 [theme]
 # "terminal" keeps herdr's fallback palette anchored to the host terminal's
 # ANSI colors. The explicit pins below then take over the chrome with the exact
-# Atom Just Black UI values, so herdr keeps the Atom Just Black identity even
-# when wezterm is auditioning a different color_scheme.
+# One Dark Pro Max palette, matching ~/.config/wezterm/colors/one-dark-pro-max.toml.
 name = "terminal"
 
 [theme.custom]
-# Atom Just Black: values traced to the VS Code theme's `colors.*` keys,
-# same ground truth as ~/.config/wezterm/colors/atom-just-black.toml.
-panel_bg = "#000000" # editor.background (also gives the focused tab label 6.5:1 on the accent)
-sidebar_bg = "#000000" # sideBar.background
-active_row_bg = "#2c313a" # list.activeSelectionBackground
-selection_bg = "#3e4451" # editor.selectionBackground
-surface0 = "#21252b" # notification.background
-surface1 = "#2c313a" # editorSuggestWidget.selectedBackground
-surface_dim = "#181a1f" # editorHoverWidget.border
-overlay0 = "#636d83" # editorLineNumber.foreground
-overlay1 = "#9da5b4" # statusBar.foreground
-text = "#abb2bf" # editor.foreground
-subtext0 = "#7d7d80" # sideBar.foreground
-accent = "#528bff" # editorCursor.foreground
-mauve = "#c678dd" # keyword
-green = "#98c379" # string
-yellow = "#e5c07b" # entity.name.type
-red = "#e06c75" # variable
-blue = "#61afef" # entity.name.function
-teal = "#56b6c2" # support.type
-peach = "#d19a66" # constant.numeric
+# One Dark Pro Max: values traced to Kopihue/one-dark-pro-max palette.lua.
+panel_bg = "#080808"      # base00 (also gives the focused tab label ~9.4:1 on accent)
+sidebar_bg = "#080808"    # base00
+active_row_bg = "#222222" # base02 (Visual / TelescopeSelection)
+selection_bg = "#222222"  # base02
+surface0 = "#151515"      # base01 (Pmenu / CursorLine)
+surface1 = "#222222"      # base02 (BlinkCmpMenuSelection)
+surface_dim = "#151515"   # base01 (border)
+overlay0 = "#60636b"      # faint step between base02 and base03
+overlay1 = "#7f838c"      # base03 (Comment)
+text = "#cccccc"          # base09 (Delimiter / primary text)
+subtext0 = "#7f838c"      # base03
+accent = "#6ab8f7"        # base06 (Function)
+mauve = "#c678dd"         # base05 (Statement / Keyword)
+green = "#98c379"         # base04 (String)
+yellow = "#e5c07b"        # base08 (Type / Special)
+red = "#e15687"           # base10 (@variable / Error)
+blue = "#6ab8f7"          # base06 (Function)
+teal = "#08bdba"          # base11 (Operator)
+peach = "#d19a66"         # base07 (Constant)
 
 [keys]
 prefix = "ctrl+b"

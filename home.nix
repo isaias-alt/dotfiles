@@ -120,6 +120,8 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/themes/solarized-osaka.json";
   home.file.".config/herdr-app/themes/atom-just-black.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/themes/atom-just-black.json";
+  home.file.".config/herdr-app/themes/one-dark-pro-max.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/themes/one-dark-pro-max.json";
   # opencode keeps ~/.config/opencode (opencode.json, cli.json, skills, plugins)
   # outside home-manager; only the theme file is linked in, so a rebuild never
   # has to own the rest of that directory.
