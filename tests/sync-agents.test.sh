@@ -276,4 +276,154 @@ if HOME="$FAKE_HOME14" CODEX_HOME="" SYNC_AGENTS_SOURCE="$SOURCE" "$SCRIPT" >/de
 fi
 assert_file_absent "$FAKE_HOME14/.gemini/dotfiles-global.md" "rejected GEMINI.md must not leave unreferenced helper"
 
+# --- Case 15: Cross-agent skills and native slash commands sync ---
+FAKE_HOME15="$TMP_ROOT/case15"
+SKILLS15="$TMP_ROOT/skills15"
+mkdir -p "$SKILLS15/brevity/agents" "$SKILLS15/internal-only" \
+  "$FAKE_HOME15/.claude/skills/chained-pr" \
+  "$FAKE_HOME15/.config/opencode/skills/chained-pr" \
+  "$FAKE_HOME15/.codex/skills/chained-pr" \
+  "$FAKE_HOME15/.gemini/config/skills/chained-pr" \
+  "$FAKE_HOME15/.gemini/antigravity-cli/skills/chained-pr" \
+  "$FAKE_HOME15/.gemini/skills/chained-pr" \
+  "$FAKE_HOME15/.pi/agent/skills/chained-pr" \
+  "$FAKE_HOME15/.agents/skills/no-mistakes"
+
+printf 'gentle-ai skill\n' >"$FAKE_HOME15/.claude/skills/chained-pr/SKILL.md"
+printf '<!-- gentle-ai:gemini-cli-imports -->\n@./gentle-ai/01-persona.md\n<!-- /gentle-ai:gemini-cli-imports -->\n' >"$FAKE_HOME15/.gemini/GEMINI.md"
+
+cat >"$SKILLS15/brevity/SKILL.md" <<'EOF'
+---
+name: brevity
+description: "Trigger: explicit /brevity invocation only. Switch to ultra-brief mode."
+license: MIT
+user-invocable: true
+disable-model-invocation: true
+metadata:
+  author: "isaias-alt"
+  version: "1.0"
+---
+
+## Hard Rules
+
+- Keep replies under 5 lines.
+EOF
+
+cat >"$SKILLS15/brevity/agents/openai.yaml" <<'EOF'
+policy:
+  allow_implicit_invocation: false
+EOF
+
+cat >"$SKILLS15/internal-only/SKILL.md" <<'EOF'
+---
+name: internal-only
+description: "Background skill without slash command."
+---
+
+## Body
+
+- Internal rule.
+EOF
+
+HOME="$FAKE_HOME15" CODEX_HOME="" SYNC_AGENTS_SOURCE="$SOURCE" SYNC_AGENTS_SKILLS_DIR="$SKILLS15" "$SCRIPT" >/dev/null
+
+# Verify SKILL.md synced to every installed agent and shared .agents
+for skill_dst in \
+  "$FAKE_HOME15/.claude/skills/brevity/SKILL.md" \
+  "$FAKE_HOME15/.config/opencode/skills/brevity/SKILL.md" \
+  "$FAKE_HOME15/.codex/skills/brevity/SKILL.md" \
+  "$FAKE_HOME15/.gemini/config/skills/brevity/SKILL.md" \
+  "$FAKE_HOME15/.gemini/antigravity-cli/skills/brevity/SKILL.md" \
+  "$FAKE_HOME15/.gemini/skills/brevity/SKILL.md" \
+  "$FAKE_HOME15/.pi/agent/skills/brevity/SKILL.md" \
+  "$FAKE_HOME15/.agents/skills/brevity/SKILL.md"; do
+  assert_file_exists "$skill_dst" "brevity skill synced to $skill_dst"
+  assert_contains "$skill_dst" "disable-model-invocation: true" "frontmatter preserved in $skill_dst"
+  assert_contains "$skill_dst" "Keep replies under 5 lines." "body preserved in $skill_dst"
+done
+
+# Codex and shared .agents receive agents/openai.yaml sidecar
+assert_file_exists "$FAKE_HOME15/.codex/skills/brevity/agents/openai.yaml" "codex gets openai.yaml"
+assert_contains "$FAKE_HOME15/.codex/skills/brevity/agents/openai.yaml" "allow_implicit_invocation: false" "codex disables implicit invocation"
+assert_file_exists "$FAKE_HOME15/.agents/skills/brevity/agents/openai.yaml" "shared .agents gets openai.yaml"
+
+# Native slash commands generated for user-invocable skill
+assert_file_exists "$FAKE_HOME15/.config/opencode/commands/brevity.md" "opencode command created"
+assert_contains "$FAKE_HOME15/.config/opencode/commands/brevity.md" "Keep replies under 5 lines." "opencode command embeds body"
+assert_contains "$FAKE_HOME15/.config/opencode/commands/brevity.md" '$ARGUMENTS' "opencode command passes args"
+assert_not_contains "$FAKE_HOME15/.config/opencode/commands/brevity.md" "disable-model-invocation:" "opencode command strips skill frontmatter"
+
+assert_file_exists "$FAKE_HOME15/.codex/prompts/brevity.md" "codex prompt created"
+assert_contains "$FAKE_HOME15/.codex/prompts/brevity.md" '$ARGUMENTS' "codex prompt passes args"
+
+assert_file_exists "$FAKE_HOME15/.pi/agent/prompts/brevity.md" "pi prompt created"
+assert_contains "$FAKE_HOME15/.pi/agent/prompts/brevity.md" '$@' "pi prompt passes args"
+
+assert_file_exists "$FAKE_HOME15/.gemini/commands/brevity.toml" "gemini toml command created"
+assert_contains "$FAKE_HOME15/.gemini/commands/brevity.toml" 'description = "Trigger: explicit /brevity invocation only. Switch to ultra-brief mode."' "gemini toml sets description"
+assert_contains "$FAKE_HOME15/.gemini/commands/brevity.toml" '{{args}}' "gemini toml passes args"
+assert_contains "$FAKE_HOME15/.gemini/commands/brevity.toml" "Keep replies under 5 lines." "gemini toml embeds body"
+
+# Non-user-invocable skill syncs SKILL.md but does NOT generate slash commands
+assert_file_exists "$FAKE_HOME15/.config/opencode/skills/internal-only/SKILL.md" "non-invocable skill synced"
+assert_file_absent "$FAKE_HOME15/.config/opencode/commands/internal-only.md" "non-invocable skill must not create opencode command"
+assert_file_absent "$FAKE_HOME15/.gemini/commands/internal-only.toml" "non-invocable skill must not create gemini command"
+assert_file_absent "$FAKE_HOME15/.codex/prompts/internal-only.md" "non-invocable skill must not create codex prompt"
+assert_file_absent "$FAKE_HOME15/.pi/agent/prompts/internal-only.md" "non-invocable skill must not create pi prompt"
+
+# Existing gentle-ai skills remain untouched
+assert_contains "$FAKE_HOME15/.claude/skills/chained-pr/SKILL.md" "gentle-ai skill" "existing gentle-ai skill preserved"
+
+# --- Case 16: Symlinked Claude skills dir resolves to same source cleanly ---
+FAKE_HOME16="$TMP_ROOT/case16"
+mkdir -p "$FAKE_HOME16/.claude/skills"
+ln -s "$SKILLS15/brevity" "$FAKE_HOME16/.claude/skills/brevity"
+OUT16="$(HOME="$FAKE_HOME16" CODEX_HOME="" SYNC_AGENTS_SOURCE="$SOURCE" SYNC_AGENTS_SKILLS_DIR="$SKILLS15" "$SCRIPT" 2>&1)"
+[[ -L "$FAKE_HOME16/.claude/skills/brevity" ]] || fail "claude skill dir symlink pointing to source must remain intact"
+printf '%s\n' "$OUT16" | grep -Fq "ok      claude-code (skill: brevity)" || fail "symlinked claude skill matching source should report ok"
+
+# --- Case 17: Uninstalled agents skip skill sync without creating directories ---
+assert_file_absent "$FAKE_HOME16/.agents" "absent .agents dir must not be created"
+assert_file_absent "$FAKE_HOME16/.gemini" "absent .gemini dir must not be created"
+assert_file_absent "$FAKE_HOME16/.config/opencode" "absent opencode dir must not be created"
+
+# --- Case 18: Skill update propagation, idempotency, and TOML safety ---
+FAKE_HOME18="$TMP_ROOT/case18"
+SKILLS18="$TMP_ROOT/skills18"
+mkdir -p "$SKILLS18/brevity" "$FAKE_HOME18/.gemini"
+printf '<!-- gentle-ai:gemini-cli-imports -->\n@./gentle-ai/01-persona.md\n<!-- /gentle-ai:gemini-cli-imports -->\n' >"$FAKE_HOME18/.gemini/GEMINI.md"
+cat >"$SKILLS18/brevity/SKILL.md" <<'EOF'
+---
+name: brevity
+description: 'Use "quotes" and path C:\tmp safely.'
+user-invocable: true
+---
+
+Keep path C:\work intact.
+EOF
+
+HOME="$FAKE_HOME18" CODEX_HOME="" SYNC_AGENTS_SOURCE="$SOURCE" SYNC_AGENTS_SKILLS_DIR="$SKILLS18" "$SCRIPT" >/dev/null
+TOML_BEFORE="$(cat "$FAKE_HOME18/.gemini/commands/brevity.toml")"
+assert_contains "$FAKE_HOME18/.gemini/commands/brevity.toml" 'description = "Use \"quotes\" and path C:\\tmp safely."' "toml escapes quotes and backslashes in description"
+assert_contains "$FAKE_HOME18/.gemini/commands/brevity.toml" 'Keep path C:\\work intact.' "toml escapes backslashes in body"
+
+# Idempotent second run
+HOME="$FAKE_HOME18" CODEX_HOME="" SYNC_AGENTS_SOURCE="$SOURCE" SYNC_AGENTS_SKILLS_DIR="$SKILLS18" "$SCRIPT" >/dev/null
+[[ "$(cat "$FAKE_HOME18/.gemini/commands/brevity.toml")" == "$TOML_BEFORE" ]] || fail "skill/command sync must be idempotent"
+
+# Triple-quoted body fails closed without overwriting valid command
+cat >"$SKILLS18/brevity/SKILL.md" <<'EOF'
+---
+name: brevity
+description: "Bad body"
+user-invocable: true
+---
+
+Contains """ triple quotes.
+EOF
+if HOME="$FAKE_HOME18" CODEX_HOME="" SYNC_AGENTS_SOURCE="$SOURCE" SYNC_AGENTS_SKILLS_DIR="$SKILLS18" "$SCRIPT" >/dev/null 2>&1; then
+  fail "must refuse triple quotes in TOML command body"
+fi
+[[ "$(cat "$FAKE_HOME18/.gemini/commands/brevity.toml")" == "$TOML_BEFORE" ]] || fail "failed TOML render must leave previous command intact"
+
 printf 'PASS: all sync-agents.sh tests passed\n'

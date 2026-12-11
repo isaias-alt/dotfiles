@@ -1,0 +1,6 @@
+policy:
+  allow_implicit_invocation: false
+
+interface:
+  display_name: "Brevity"
+  short_description: "Opt-in ultra-brief response mode until /brevity off"
