@@ -1,4 +1,6 @@
-local parsers = {
+local TS = require('nvim-treesitter')
+
+local ensure_installed = {
   'astro',
   'bash',
   'css',
@@ -23,33 +25,42 @@ local parsers = {
   'yaml',
 }
 
-return {
-  {
-    'nvim-treesitter/nvim-treesitter',
-    lazy = false,
-    branch = 'main',
-    build = ':TSUpdate',
-    config = function()
-      require('nvim-treesitter').install(parsers)
+local function install_parsers()
+  TS.install(ensure_installed)
+end
 
-      -- jsonc has no separate parser; reuse the json grammar for it
-      vim.treesitter.language.register('json', 'jsonc')
+if vim.fn.executable('tree-sitter') == 1 then
+  install_parsers()
+else
+  vim.api.nvim_create_autocmd('User', {
+    pattern = 'MasonToolsUpdateCompleted',
+    once = true,
+    callback = install_parsers,
+  })
+end
 
-      -- same for mdx: detect the extension and reuse the markdown grammar
-      vim.filetype.add({ extension = { mdx = 'mdx' } })
-      vim.treesitter.language.register('markdown', 'mdx')
+require('treesitter-autoinstall').setup()
 
-      -- enable treesitter highlighting for any filetype with an installed parser;
-      -- skip checkhealth (maps to vimdoc for headings, but uses regex syntax for OK/WARN/ERROR)
-      vim.api.nvim_create_autocmd('FileType', {
-        group = vim.api.nvim_create_augroup('treesitter-start', { clear = true }),
-        callback = function(args)
-          if args.match == 'checkhealth' then
-            return
-          end
-          pcall(vim.treesitter.start, args.buf)
-        end,
-      })
-    end,
-  },
-}
+-- Reuse existing grammars for jsonc and mdx
+vim.treesitter.language.register('json', 'jsonc')
+vim.treesitter.language.register('markdown', 'mdx')
+
+-- Enable Treesitter highlighting and indentation for any buffer with a parser
+local treesitter_group = vim.api.nvim_create_augroup('TreesitterStart', { clear = true })
+vim.api.nvim_create_autocmd('FileType', {
+  group = treesitter_group,
+  callback = function(ev)
+    if ev.match == 'checkhealth' then
+      vim.schedule(function()
+        if vim.api.nvim_buf_is_valid(ev.buf) then
+          pcall(vim.treesitter.stop, ev.buf)
+        end
+      end)
+      return
+    end
+    local ok = pcall(vim.treesitter.start, ev.buf)
+    if ok then
+      vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
+})
