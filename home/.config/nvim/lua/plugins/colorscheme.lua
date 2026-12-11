@@ -12,6 +12,9 @@ require('one-dark-pro-max').setup({
 local overrides = {
   Directory = { fg = palette.base10 },
   Title = { fg = palette.base10 },
+  LineNr = { fg = '#60636b' },
+  LineNrAbove = { fg = '#60636b' },
+  LineNrBelow = { fg = '#60636b' },
   LualineFilename = { fg = palette.base09, bg = palette.base01, bold = true },
   LualineModified = { fg = palette.base08, bg = palette.base01, bold = true },
   ['@markup.heading'] = { fg = palette.base10 },
